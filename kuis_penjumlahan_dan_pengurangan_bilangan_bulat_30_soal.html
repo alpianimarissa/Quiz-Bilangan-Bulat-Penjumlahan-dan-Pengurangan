@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Penjumlahan & Pengurangan Bilangan Bulat (30 Soal)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Font Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Latar belakang gradien cerah sesuai tema kuis */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fbcfe8 100%);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+        /* Kustomisasi scrollbar halus pada grid navigasi dan modal */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Efek kartu kaca semi-transparan */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+        /* Animasi hover pilihan jawaban */
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header Navigasi Utama -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-slate-100 px-4 py-3 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 via-rose-400 to-indigo-500 flex items-center justify-center font-extrabold text-2xl text-white shadow-md shadow-rose-300/50">
+                    <i class="fa-solid fa-plus-minus"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl leading-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        Kuis Penjumlahan &amp; Pengurangan Bilangan Bulat
+                    </h1>
+                    <p class="text-xs font-semibold text-slate-500">Operasi (+ &amp; -) Bilangan Bulat • 3 Suku / 2 Langkah (30 Soal)</p>
+                </div>
+            </div>
+
+            <!-- Statistik Singkat & Tombol Aksi -->
+            <div class="flex items-center space-x-3">
+                <div class="hidden sm:flex items-center space-x-3 bg-slate-100/80 px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold">
+                    <span class="flex items-center text-emerald-600"><i class="fa-solid fa-circle-check mr-1.5"></i> Benar: <strong id="header-correct" class="ml-1 text-emerald-700 text-sm">0</strong></span>
+                    <span class="text-slate-300">|</span>
+                    <span class="flex items-center text-rose-500"><i class="fa-solid fa-circle-xmark mr-1.5"></i> Salah: <strong id="header-wrong" class="ml-1 text-rose-600 text-sm">0</strong></span>
+                    <span class="text-slate-300">|</span>
+                    <span class="flex items-center text-amber-600"><i class="fa-solid fa-hourglass-half mr-1.5"></i> Sisa: <strong id="header-remaining" class="ml-1 text-amber-700 text-sm">30</strong></span>
+                </div>
+
+                <button type="button" onclick="openResetModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition flex items-center space-x-1.5 active:scale-95">
+                    <i class="fa-solid fa-rotate-right text-amber-500"></i>
+                    <span class="hidden md:inline">Reset Progres</span>
+                </button>
+
+                <button type="button" onclick="openSummaryModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-95 text-white text-xs font-extrabold shadow-md shadow-purple-300/50 transition flex items-center space-x-1.5 active:scale-95">
+                    <i class="fa-solid fa-trophy text-amber-300"></i>
+                    <span>Lihat Hasil</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Kolom Kiri: Progres & Grid Navigasi Soal -->
+        <aside class="lg:col-span-4 flex flex-col space-y-4">
+
+            <!-- Kartu Progres -->
+            <div class="glass-card rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-900 flex items-center">
+                        <i class="fa-solid fa-chart-line mr-1.5 text-pink-500"></i> Progres Kuis
+                    </span>
+                    <span id="progress-percent" class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">0%</span>
+                </div>
+                <div class="w-full bg-slate-200/80 rounded-full h-3 overflow-hidden p-0.5 border border-slate-200">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 via-teal-400 to-indigo-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Kartu Navigasi Nomor Soal & Filter Kategori -->
+            <div class="glass-card rounded-2xl p-4 flex-1 flex flex-col">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200/80">
+                    <h2 class="font-extrabold text-sm text-indigo-950 flex items-center">
+                        <i class="fa-solid fa-border-all mr-2 text-indigo-500"></i> Navigasi Soal
+                    </h2>
+                    <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full" id="filter-status-text">30 Soal</span>
+                </div>
+
+                <!-- Tombol Filter Kategori -->
+                <div class="flex flex-wrap gap-1.5 mb-3 text-xs">
+                    <button type="button" onclick="filterNav('all')" id="btn-filter-all" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold shadow-sm transition">Semua</button>
+                    <button type="button" onclick="filterNav('garis')" id="btn-filter-garis" class="px-3 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold transition">Garis Bilangan</button>
+                    <button type="button" onclick="filterNav('langsung')" id="btn-filter-langsung" class="px-3 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold transition">Hitung Langsung</button>
+                    <button type="button" onclick="filterNav('cerita')" id="btn-filter-cerita" class="px-3 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold transition">Soal Cerita</button>
+                </div>
+
+                <!-- Grid 30 Nomor Soal -->
+                <div id="question-grid" class="grid grid-cols-6 gap-2 custom-scrollbar overflow-y-auto max-h-[360px] p-1"></div>
+
+                <!-- Keterangan Warna Grid -->
+                <div class="mt-4 pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-2 text-[11px] font-bold text-slate-600">
+                    <div class="flex items-center space-x-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 border border-emerald-600 inline-block"></span>
+                        <span>Benar</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-rose-500 border border-rose-600 inline-block"></span>
+                        <span>Salah</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-300 inline-block"></span>
+                        <span>Belum Diisi</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 border-2 border-amber-300 inline-block"></span>
+                        <span>Aktif</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Kolom Kanan: Area Soal, Diagram Garis Bilangan, Opsi & Pembahasan -->
+        <section class="lg:col-span-8 flex flex-col space-y-4">
+            <div class="glass-card rounded-2xl p-5 md:p-6 flex-1 flex flex-col justify-between border-2 border-white">
+                <div>
+                    <!-- Header Info Soal -->
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span id="question-number-badge" class="px-3.5 py-1 rounded-xl bg-amber-400 text-amber-950 font-extrabold text-xs shadow-sm">
+                                Soal No. 1
+                            </span>
+                            <span id="question-category-badge" class="px-3 py-1 rounded-xl bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold">
+                                Garis Bilangan
+                            </span>
+                        </div>
+                        <div id="question-status-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                            Belum Dijawab
+                        </div>
+                    </div>
+
+                    <!-- Teks Soal -->
+                    <h2 id="question-text" class="text-base md:text-lg font-bold text-slate-800 leading-relaxed mb-4">
+                        Memuat soal...
+                    </h2>
+
+                    <!-- Wadah Diagram Garis Bilangan SVG -->
+                    <div id="number-line-wrapper" class="hidden mb-6 bg-gradient-to-b from-slate-900 via-slate-900 to-indigo-950 rounded-2xl p-4 border-2 border-indigo-300/40 shadow-lg overflow-x-auto">
+                        <div id="number-line-svg" class="w-full flex justify-center min-w-[580px]"></div>
+                    </div>
+
+                    <!-- Pilihan Jawaban A/B/C/D -->
+                    <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6"></div>
+
+                    <!-- Kotak Umpan Balik & Pembahasan -->
+                    <div id="feedback-box" class="hidden rounded-2xl p-4 border-2 transition-all duration-300 mb-4 shadow-sm">
+                        <div class="flex items-start space-x-3">
+                            <div id="feedback-icon" class="text-2xl mt-0.5 shrink-0"></div>
+                            <div class="flex-1">
+                                <h4 id="feedback-title" class="font-extrabold text-sm mb-1"></h4>
+                                <div id="feedback-explanation" class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi Sebelumnya & Berikutnya -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-200/80">
+                    <button type="button" onclick="prevQuestion()" id="btn-prev" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-extrabold transition border border-slate-200 flex items-center space-x-2 active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <div class="text-xs font-bold text-slate-400 hidden sm:block">
+                        Navigasi: <kbd class="px-1.5 py-0.5 bg-white rounded border border-slate-300 text-slate-700 font-mono text-[11px]">&larr;</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded border border-slate-300 text-slate-700 font-mono text-[11px]">&rarr;</kbd>
+                    </div>
+
+                    <button type="button" onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-extrabold transition shadow-md shadow-indigo-200 flex items-center space-x-2 active:scale-95">
+                        <span>Berikutnya</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Ringkasan Hasil Kuis -->
+    <div id="summary-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md hidden">
+        <div class="bg-white max-w-2xl w-full rounded-3xl p-6 border-4 border-indigo-100 max-h-[90vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-lg text-slate-800 flex items-center">
+                    <i class="fa-solid fa-trophy text-amber-400 text-xl mr-2"></i> Ringkasan Hasil Kuis
+                </h3>
+                <button type="button" onclick="closeSummaryModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="py-4 overflow-y-auto custom-scrollbar flex-1 space-y-5">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="bg-indigo-50/80 p-3.5 rounded-2xl border-2 border-indigo-100">
+                        <div class="text-xs font-bold text-indigo-600 mb-1">Skor Akhir</div>
+                        <div id="summary-score" class="text-3xl font-black text-indigo-700">0</div>
+                    </div>
+                    <div class="bg-emerald-50/80 p-3.5 rounded-2xl border-2 border-emerald-100">
+                        <div class="text-xs font-bold text-emerald-600 mb-1">Benar</div>
+                        <div id="summary-correct" class="text-3xl font-black text-emerald-600">0</div>
+                    </div>
+                    <div class="bg-rose-50/80 p-3.5 rounded-2xl border-2 border-rose-100">
+                        <div class="text-xs font-bold text-rose-600 mb-1">Salah</div>
+                        <div id="summary-wrong" class="text-3xl font-black text-rose-600">0</div>
+                    </div>
+                    <div class="bg-amber-50/80 p-3.5 rounded-2xl border-2 border-amber-100">
+                        <div class="text-xs font-bold text-amber-600 mb-1">Belum Diisi</div>
+                        <div id="summary-empty" class="text-3xl font-black text-amber-600">0</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-extrabold text-sm text-slate-800 mb-2.5">Analisis Per Kategori Soal</h4>
+                    <div class="space-y-2 text-xs">
+                        <div class="bg-purple-50 p-3 rounded-xl border border-purple-100 flex justify-between items-center font-bold">
+                            <span class="text-purple-800 flex items-center"><i class="fa-solid fa-chart-line mr-2"></i> Garis Bilangan (10 Soal)</span>
+                            <span id="cat-garis-score" class="text-purple-900 bg-purple-200/80 px-2.5 py-1 rounded-lg">0/10 Benar</span>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 flex justify-between items-center font-bold">
+                            <span class="text-blue-800 flex items-center"><i class="fa-solid fa-calculator mr-2"></i> Hitung Langsung (10 Soal)</span>
+                            <span id="cat-langsung-score" class="text-blue-900 bg-blue-200/80 px-2.5 py-1 rounded-lg">0/10 Benar</span>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100 flex justify-between items-center font-bold">
+                            <span class="text-emerald-800 flex items-center"><i class="fa-solid fa-book-open mr-2"></i> Soal Cerita (10 Soal)</span>
+                            <span id="cat-cerita-score" class="text-emerald-900 bg-emerald-200/80 px-2.5 py-1 rounded-lg">0/10 Benar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <button type="button" onclick="openResetModal()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition border border-rose-200">
+                    Reset &amp; Mulai Ulang
+                </button>
+                <button type="button" onclick="closeSummaryModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition shadow-md shadow-indigo-200">
+                    Tutup &amp; Lanjutkan Kuis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Reset (Pengganti confirm()) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md hidden">
+        <div class="bg-white max-w-sm w-full rounded-3xl p-5 border-4 border-rose-100 text-center space-y-3 shadow-2xl">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center mx-auto text-xl font-bold">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h3 class="font-extrabold text-slate-800 text-base">Reset Semua Jawaban?</h3>
+                <p class="text-xs text-slate-500 font-medium mt-1">Semua jawaban yang telah diisi akan dihapus dan kuis dimulai kembali dari nomor 1.</p>
+            </div>
+            <div class="flex items-center space-x-2 pt-2">
+                <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition shadow-md shadow-rose-200">
+                    Ya, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 z-40 bg-white text-slate-800 border-2 border-indigo-100 text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl flex items-center space-x-2 transition-all duration-300 opacity-0 transform translate-y-4 pointer-events-none">
+        <i class="fa-solid fa-cloud-arrow-up text-indigo-500 text-sm"></i>
+        <span id="toast-text">Kemajuan tersimpan otomatis</span>
+    </div>
+
+    <script>
+        /**
+         * Dataset 30 Soal Penjumlahan dan Pengurangan Bilangan Bulat (3 Suku / 2 Langkah Operasi)
+         * - Soal 1 - 10  : Garis Bilangan (diagram 3 panah bertingkat)
+         * - Soal 11 - 20 : Hitung Langsung (operasi + dan - bilangan bulat)
+         * - Soal 21 - 30 : Soal Cerita (konteks sehari-hari + dan - bilangan bulat)
+         */
+        const questions = [
+            // ================= GARIS BILANGAN (1 - 10) =================
+            {
+                id: 1,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Perhatikan pergerakan tiga panah pada garis bilangan di bawah ini! Kalimat matematika penjumlahan dan pengurangan bilangan bulat yang tepat adalah ...',
+                lineData: { min: -6, max: 8, a: 4, b: -7, c: 5 }, // 0 -> 4 (+4), 4 -> -3 (-7), -3 -> 2 (+5) => 4 - 7 + 5 = 2
+                options: [
+                    '4 - 7 + 5 = 2',
+                    '4 + 7 - 5 = 6',
+                    '-4 + 7 - 5 = -2',
+                    '4 - 3 + 5 = 6'
+                ],
+                correct: 0,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kanan 4 (+4).<br>2. Panah 2 (Merah): dari 4 ke kiri 7 (-7) menuju -3.<br>3. Panah 3 (Hijau): dari -3 ke kanan 5 (+5) menuju 2.<br>Kalimat matematika: <strong>4 - 7 + 5 = 2</strong>.'
+            },
+            {
+                id: 2,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Kalimat matematika penjumlahan dan pengurangan yang sesuai dengan diagram garis bilangan berikut adalah ...',
+                lineData: { min: -8, max: 6, a: -3, b: 6, c: -8 }, // 0 -> -3 (-3), -3 -> 3 (+6), 3 -> -5 (-8) => -3 + 6 - 8 = -5
+                options: [
+                    '-3 - 6 + 8 = -1',
+                    '-3 + 6 - 8 = -5',
+                    '3 - 6 - 8 = -11',
+                    '-3 + 3 - 5 = -5'
+                ],
+                correct: 1,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kiri 3 (-3).<br>2. Panah 2 (Merah): dari -3 ke kanan 6 (+6) menuju 3.<br>3. Panah 3 (Hijau): dari 3 ke kiri 8 (-8) menuju -5.<br>Kalimat matematika: <strong>-3 + 6 - 8 = -5</strong>.'
+            },
+            {
+                id: 3,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Perhatikan garis bilangan berikut! Kalimat matematika yang paling tepat adalah ...',
+                lineData: { min: -6, max: 8, a: 6, b: -9, c: -2 }, // 0 -> 6 (+6), 6 -> -3 (-9), -3 -> -5 (-2) => 6 - 9 - 2 = -5
+                options: [
+                    '6 + 9 - 2 = 13',
+                    '6 - 3 - 2 = 1',
+                    '6 - 9 - 2 = -5',
+                    '-6 + 9 + 2 = 5'
+                ],
+                correct: 2,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kanan 6 (+6).<br>2. Panah 2 (Merah): dari 6 ke kiri 9 (-9) menuju -3.<br>3. Panah 3 (Hijau): dari -3 ke kiri 2 (-2) menuju -5.<br>Kalimat matematika: <strong>6 - 9 - 2 = -5</strong>.'
+            },
+            {
+                id: 4,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Operasi penjumlahan dan pengurangan 3 suku yang ditunjukkan oleh diagram panah berikut adalah ...',
+                lineData: { min: -8, max: 6, a: -5, b: 8, c: -6 }, // 0 -> -5 (-5), -5 -> 3 (+8), 3 -> -3 (-6) => -5 + 8 - 6 = -3
+                options: [
+                    '-5 + 8 - 6 = -3',
+                    '-5 - 8 + 6 = -7',
+                    '5 - 8 - 6 = -9',
+                    '-5 + 3 - 3 = -5'
+                ],
+                correct: 0,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kiri 5 (-5).<br>2. Panah 2 (Merah): dari -5 ke kanan 8 (+8) menuju 3.<br>3. Panah 3 (Hijau): dari 3 ke kiri 6 (-6) menuju -3.<br>Kalimat matematika: <strong>-5 + 8 - 6 = -3</strong>.'
+            },
+            {
+                id: 5,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Berdasarkan alur tiga tahapan panah di bawah, operasi hitung bilangan bulat yang benar adalah ...',
+                lineData: { min: -6, max: 8, a: 2, b: -6, c: 8 }, // 0 -> 2 (+2), 2 -> -4 (-6), -4 -> 4 (+8) => 2 - 6 + 8 = 4
+                options: [
+                    '2 + 6 - 8 = 0',
+                    '2 - 4 + 4 = 2',
+                    '-2 + 6 + 8 = 12',
+                    '2 - 6 + 8 = 4'
+                ],
+                correct: 3,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kanan 2 (+2).<br>2. Panah 2 (Merah): dari 2 ke kiri 6 (-6) menuju -4.<br>3. Panah 3 (Hijau): dari -4 ke kanan 8 (+8) menuju 4.<br>Kalimat matematika: <strong>2 - 6 + 8 = 4</strong>.'
+            },
+            {
+                id: 6,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Perhatikan diagram panah garis bilangan di bawah! Kalimat matematika yang sesuai adalah ...',
+                lineData: { min: -10, max: 6, a: -1, b: -6, c: 9 }, // 0 -> -1 (-1), -1 -> -7 (-6), -7 -> 2 (+9) => -1 - 6 + 9 = 2
+                options: [
+                    '-1 + 6 - 9 = -4',
+                    '-1 - 6 + 9 = 2',
+                    '1 - 6 + 9 = 4',
+                    '-1 - 7 + 2 = -6'
+                ],
+                correct: 1,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kiri 1 (-1).<br>2. Panah 2 (Merah): dari -1 ke kiri 6 (-6) menuju -7.<br>3. Panah 3 (Hijau): dari -7 ke kanan 9 (+9) menuju 2.<br>Kalimat matematika: <strong>-1 - 6 + 9 = 2</strong>.'
+            },
+            {
+                id: 7,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Bentuk operasi penjumlahan dan pengurangan 3 suku dari garis bilangan berikut adalah ...',
+                lineData: { min: -8, max: 8, a: 5, b: -8, c: -3 }, // 0 -> 5 (+5), 5 -> -3 (-8), -3 -> -6 (-3) => 5 - 8 - 3 = -6
+                options: [
+                    '5 - 3 - 3 = -1',
+                    '5 + 8 - 3 = 10',
+                    '5 - 8 - 3 = -6',
+                    '-5 + 8 - 3 = 0'
+                ],
+                correct: 2,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kanan 5 (+5).<br>2. Panah 2 (Merah): dari 5 ke kiri 8 (-8) menuju -3.<br>3. Panah 3 (Hijau): dari -3 ke kiri 3 (-3) menuju -6.<br>Kalimat matematika: <strong>5 - 8 - 3 = -6</strong>.'
+            },
+            {
+                id: 8,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Perhatikan tiga pergerakan panah pada garis bilangan di bawah! Penulisan matematika yang tepat adalah ...',
+                lineData: { min: -8, max: 8, a: -4, b: 9, c: -7 }, // 0 -> -4 (-4), -4 -> 5 (+9), 5 -> -2 (-7) => -4 + 9 - 7 = -2
+                options: [
+                    '-4 + 9 - 7 = -2',
+                    '-4 - 9 + 7 = -6',
+                    '4 - 9 - 7 = -12',
+                    '-4 + 5 - 2 = -1'
+                ],
+                correct: 0,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kiri 4 (-4).<br>2. Panah 2 (Merah): dari -4 ke kanan 9 (+9) menuju 5.<br>3. Panah 3 (Hijau): dari 5 ke kiri 7 (-7) menuju -2.<br>Kalimat matematika: <strong>-4 + 9 - 7 = -2</strong>.'
+            },
+            {
+                id: 9,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Hasil dari pergerakan panah pada garis bilangan berikut dapat dituliskan dengan kalimat matematika ...',
+                lineData: { min: -6, max: 10, a: 3, b: 5, c: -10 }, // 0 -> 3 (+3), 3 -> 8 (+5), 8 -> -2 (-10) => 3 + 5 - 10 = -2
+                options: [
+                    '3 + 8 - 10 = 1',
+                    '3 - 5 + 10 = 8',
+                    '-3 - 5 + 10 = 2',
+                    '3 + 5 - 10 = -2'
+                ],
+                correct: 3,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kanan 3 (+3).<br>2. Panah 2 (Merah): dari 3 ke kanan 5 (+5) menuju 8.<br>3. Panah 3 (Hijau): dari 8 ke kiri 10 (-10) menuju -2.<br>Kalimat matematika: <strong>3 + 5 - 10 = -2</strong>.'
+            },
+            {
+                id: 10,
+                category: 'garis',
+                categoryLabel: 'Garis Bilangan',
+                questionText: 'Perhatikan diagram garis bilangan di bawah ini! Hasil akhir operasi tersebut adalah ...',
+                lineData: { min: -8, max: 8, a: -6, b: 10, c: -3 }, // 0 -> -6 (-6), -6 -> 4 (+10), 4 -> 1 (-3) => -6 + 10 - 3 = 1
+                options: [
+                    '-6 - 10 + 3 = -13',
+                    '-6 + 10 - 3 = 1',
+                    '6 - 10 - 3 = -7',
+                    '-6 + 4 + 1 = -1'
+                ],
+                correct: 1,
+                explanation: '<strong>Langkah-langkah:</strong><br>1. Panah 1 (Biru): dari 0 ke kiri 6 (-6).<br>2. Panah 2 (Merah): dari -6 ke kanan 10 (+10) menuju 4.<br>3. Panah 3 (Hijau): dari 4 ke kiri 3 (-3) menuju 1.<br>Kalimat matematika: <strong>-6 + 10 - 3 = 1</strong>.'
+            },
+
+            // ================= HITUNG LANGSUNG (11 - 20) =================
+            {
+                id: 11,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Berapakah hasil dari <strong>(-15) + 28 - (-12)</strong> ?',
+                options: ['1', '25', '-25', '55'],
+                correct: 1,
+                explanation: 'Langkah 1: (-15) + 28 = 13.<br>Langkah 2: 13 - (-12) = 13 + 12 = <strong>25</strong>.'
+            },
+            {
+                id: 12,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Hasil dari <strong>24 - (-16) + (-35)</strong> adalah ...',
+                options: ['5', '-5', '75', '-75'],
+                correct: 0,
+                explanation: 'Langkah 1: 24 - (-16) = 24 + 16 = 40.<br>Langkah 2: 40 + (-35) = 40 - 35 = <strong>5</strong>.'
+            },
+            {
+                id: 13,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Berapakah hasil dari <strong>(-19) + (-14) - 8</strong> ?',
+                options: ['25', '-25', '-41', '41'],
+                correct: 2,
+                explanation: 'Langkah 1: (-19) + (-14) = -33.<br>Langkah 2: -33 - 8 = <strong>-41</strong>.'
+            },
+            {
+                id: 14,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Hasil dari <strong>12 - 27 - (-9)</strong> adalah ...',
+                options: ['24', '-24', '6', '-6'],
+                correct: 3,
+                explanation: 'Langkah 1: 12 - 27 = -15.<br>Langkah 2: -15 - (-9) = -15 + 9 = <strong>-6</strong>.'
+            },
+            {
+                id: 15,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Berapakah hasil dari <strong>18 + (-32) - (-14)</strong> ?',
+                options: ['0', '-28', '28', '-4'],
+                correct: 0,
+                explanation: 'Langkah 1: 18 + (-32) = -14.<br>Langkah 2: -14 - (-14) = -14 + 14 = <strong>0</strong>.'
+            },
+            {
+                id: 16,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Hasil dari <strong>(-22) - (-15) + (-13)</strong> adalah ...',
+                options: ['50', '-20', '20', '-50'],
+                correct: 1,
+                explanation: 'Langkah 1: (-22) - (-15) = -22 + 15 = -7.<br>Langkah 2: -7 + (-13) = -7 - 13 = <strong>-20</strong>.'
+            },
+            {
+                id: 17,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Berapakah hasil dari <strong>(-9) + 17 - 24</strong> ?',
+                options: ['16', '-32', '-16', '32'],
+                correct: 2,
+                explanation: 'Langkah 1: (-9) + 17 = 8.<br>Langkah 2: 8 - 24 = <strong>-16</strong>.'
+            },
+            {
+                id: 18,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Hasil dari <strong>(-35) - 15 - (-20)</strong> adalah ...',
+                options: ['70', '-70', '10', '-30'],
+                correct: 3,
+                explanation: 'Langkah 1: (-35) - 15 = -50.<br>Langkah 2: -50 - (-20) = -50 + 20 = <strong>-30</strong>.'
+            },
+            {
+                id: 19,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Berapakah hasil dari <strong>42 + (-50) - (-12)</strong> ?',
+                options: ['4', '-4', '104', '-20'],
+                correct: 0,
+                explanation: 'Langkah 1: 42 + (-50) = -8.<br>Langkah 2: -8 - (-12) = -8 + 12 = <strong>4</strong>.'
+            },
+            {
+                id: 20,
+                category: 'langsung',
+                categoryLabel: 'Hitung Langsung',
+                questionText: 'Hasil dari <strong>(-12) - (-25) - 19</strong> adalah ...',
+                options: ['18', '-6', '6', '-56'],
+                correct: 1,
+                explanation: 'Langkah 1: (-12) - (-25) = -12 + 25 = 13.<br>Langkah 2: 13 - 19 = <strong>-6</strong>.'
+            },
+
+            // ================= SOAL CERITA (21 - 30) =================
+            {
+                id: 21,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Suhu es krim di dalam freezer mula-mula adalah -7&deg;C. Saat dikeluarkan untuk disajikan, suhunya naik 12&deg;C, lalu turun 8&deg;C ketika dimasukkan kembali ke lemari pendingin. Suhu es krim sekarang adalah ...',
+                options: ['11°C', '3°C', '-3°C', '-11°C'],
+                correct: 2,
+                explanation: 'Operasi matematika: -7 + 12 - 8.<br>Langkah 1: -7 + 12 = 5&deg;C.<br>Langkah 2: 5 - 8 = <strong>-3&deg;C</strong>.'
+            },
+            {
+                id: 22,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Sebuah kapal selam berada pada posisi -75 meter (75 m di bawah permukaan laut). Kapal tersebut naik 25 meter, lalu turun lagi 30 meter. Posisi kapal selam sekarang adalah ...',
+                options: ['-80 meter', '-130 meter', '-20 meter', '-25 meter'],
+                correct: 0,
+                explanation: 'Operasi matematika: -75 + 25 - 30.<br>Langkah 1: -75 + 25 = -50.<br>Langkah 2: -50 - 30 = <strong>-80 meter</strong> (80 meter di bawah permukaan laut).'
+            },
+            {
+                id: 23,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Saldo awal tabungan Raka adalah Rp50.000. Ia menyetor uang sebesar Rp35.000, kemudian menarik uang sebesar Rp95.000. Keadaan saldo Raka sekarang adalah ...',
+                options: ['Saldo Rp10.000', 'Kurang / Defisit Rp10.000', 'Saldo Rp180.000', 'Saldo Rp20.000'],
+                correct: 1,
+                explanation: 'Operasi matematika: 50.000 + 35.000 - 95.000.<br>Langkah 1: 50.000 + 35.000 = 85.000.<br>Langkah 2: 85.000 - 95.000 = -10.000 (Artinya <strong>Kurang / Defisit Rp10.000</strong>).'
+            },
+            {
+                id: 24,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Sebuah lift berada di lantai 4. Lift turun 7 lantai, lalu naik 9 lantai. Di lantai berapakah lift tersebut berhenti?',
+                options: ['Lantai 2', 'Lantai 12', 'Lantai -3', 'Lantai 6'],
+                correct: 3,
+                explanation: 'Operasi matematika: 4 - 7 + 9.<br>Langkah 1: 4 - 7 = -3.<br>Langkah 2: -3 + 9 = <strong>6</strong> (Lantai 6).'
+            },
+            {
+                id: 25,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Suhu udara di kota pegunungan pada malam hari adalah 3&deg;C. Menjelang pagi suhu turun 9&deg;C, lalu pada siang hari naik 4&deg;C. Berapakah suhu udara pada siang hari?',
+                options: ['-2°C', '2°C', '-10°C', '10°C'],
+                correct: 0,
+                explanation: 'Operasi matematika: 3 - 9 + 4.<br>Langkah 1: 3 - 9 = -6&deg;C.<br>Langkah 2: -6 + 4 = <strong>-2&deg;C</strong>.'
+            },
+            {
+                id: 26,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Dalam permainan papan, posisi pion Dita berada di petak -4. Ia melangkah maju 10 petak (+10), lalu mundur 3 petak (-3). Di petak berapakah pion Dita berada sekarang?',
+                options: ['1', '3', '7', '-1'],
+                correct: 1,
+                explanation: 'Operasi matematika: -4 + 10 - 3.<br>Langkah 1: -4 + 10 = 6.<br>Langkah 2: 6 - 3 = <strong>3</strong>.'
+            },
+            {
+                id: 27,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Sebuah kota memiliki suhu -10&deg;C pada pagi hari. Suhu naik 6&deg;C pada siang hari, kemudian turun lagi 5&deg;C pada malam hari. Berapakah suhu kota tersebut pada malam hari?',
+                options: ['1°C', '-11°C', '-9°C', '-1°C'],
+                correct: 2,
+                explanation: 'Operasi matematika: -10 + 6 - 5.<br>Langkah 1: -10 + 6 = -4&deg;C.<br>Langkah 2: -4 - 5 = <strong>-9&deg;C</strong>.'
+            },
+            {
+                id: 28,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Ayah memiliki hutang Rp45.000 (-45.000). Ia membayar hutang sebesar Rp20.000 (+20.000), lalu berhutang lagi Rp15.000 (-15.000). Berapakah posisi hutang Ayah sekarang?',
+                options: ['-80.000', '-10.000', '10.000', '-40.000'],
+                correct: 3,
+                explanation: 'Operasi matematika: -45.000 + 20.000 - 15.000.<br>Langkah 1: -45.000 + 20.000 = -25.000.<br>Langkah 2: -25.000 - 15.000 = <strong>-40.000</strong> (hutang Rp40.000).'
+            },
+            {
+                id: 29,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Skor awal tim futsal adalah 0. Pada babak pertama kebobolan 2 gol (-2), pada babak kedua mencetak 4 gol (+4), lalu terkena penalti pengurangan 1 poin (-1). Berapakah skor akhir tim tersebut?',
+                options: ['1', '3', '-1', '5'],
+                correct: 0,
+                explanation: 'Operasi matematika: 0 - 2 + 4 - 1.<br>Langkah 1: 0 - 2 = -2.<br>Langkah 2: -2 + 4 = 2.<br>Langkah 3: 2 - 1 = <strong>1</strong>.'
+            },
+            {
+                id: 30,
+                category: 'cerita',
+                categoryLabel: 'Soal Cerita',
+                questionText: 'Posisi awal seekor katak di tepi kolam adalah 2 satuan di atas garis acuan (+2). Katak melompat turun 7 satuan (-7), lalu melompat naik 3 satuan (+3). Di posisi manakah katak berada sekarang?',
+                options: ['8', '-2', '2', '-8'],
+                correct: 1,
+                explanation: 'Operasi matematika: 2 - 7 + 3.<br>Langkah 1: 2 - 7 = -5.<br>Langkah 2: -5 + 3 = <strong>-2</strong>.'
+            }
+        ];
+
+        const LOCAL_STORAGE_KEY = 'quiz_penjumlahan_pengurangan_bulat_30_v1';
+
+        // State aplikasi
+        let state = {
+            userAnswers: new Array(30).fill(null),
+            currentIndex: 0,
+            activeFilter: 'all'
+        };
+
+        // Memuat progres tersimpan dari localStorage
+        function loadSavedState() {
+            try {
+                const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed.userAnswers) && parsed.userAnswers.length === 30) {
+                        state.userAnswers = parsed.userAnswers;
+                    }
+                    if (typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < 30) {
+                        state.currentIndex = parsed.currentIndex;
+                    }
+                    showToast('Progres jawaban sebelumnya dimuat!');
+                }
+            } catch (e) {
+                console.error('Gagal memuat progres:', e);
+            }
+        }
+
+        // Menyimpan progres ke localStorage
+        function saveState() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+                    userAnswers: state.userAnswers,
+                    currentIndex: state.currentIndex
+                }));
+                showToast('Kemajuan tersimpan otomatis');
+            } catch (e) {
+                console.error('Gagal menyimpan progres:', e);
+            }
+        }
+
+        // Menampilkan notifikasi toast sementara
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+
+            clearTimeout(window.__toastTimeout);
+            window.__toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2000);
+        }
+
+        /**
+         * Menggambar SVG Garis Bilangan dengan 3 panah bertingkat
+         */
+        function generateNumberLineSVG(lineData) {
+            const { min, max, a, b, c } = lineData;
+            const span = max - min;
+
+            const svgWidth = 720;
+            const svgHeight = 170;
+            const padLeft = 45;
+            const padRight = 45;
+            const usableWidth = svgWidth - padLeft - padRight;
+
+            const getX = (val) => padLeft + ((val - min) / span) * usableWidth;
+
+            const yAxis = 145;
+            const yArrow1 = 105;
+            const yArrow2 = 70;
+            const yArrow3 = 35;
+
+            const pos0 = 0;
+            const pos1 = a;
+            const pos2 = a + b;
+            const pos3 = a + b + c;
+
+            const x0 = getX(pos0);
+            const x1 = getX(pos1);
+            const x2 = getX(pos2);
+            const x3 = getX(pos3);
+
+            let ticksSVG = '';
+            for (let i = min; i <= max; i++) {
+                const tx = getX(i);
+                const isZero = (i === 0);
+                ticksSVG += `
+                    <line x1="${tx}" y1="${yAxis - 6}" x2="${tx}" y2="${yAxis + 6}" stroke="${isZero ? '#f59e0b' : '#64748b'}" stroke-width="${isZero ? '3' : '1.5'}" />
+                    <text x="${tx}" y="${yAxis + 22}" fill="${isZero ? '#fbbf24' : '#cbd5e1'}" font-size="12" font-weight="${isZero ? '800' : '600'}" text-anchor="middle" font-family="Plus Jakarta Sans">${i}</text>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="w-full h-auto select-none overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="marker-blue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                            <path d="M 0 0.5 L 7 3.5 L 0 6.5 Z" fill="#38bdf8" />
+                        </marker>
+                        <marker id="marker-pink" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                            <path d="M 0 0.5 L 7 3.5 L 0 6.5 Z" fill="#f43f5e" />
+                        </marker>
+                        <marker id="marker-emerald" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                            <path d="M 0 0.5 L 7 3.5 L 0 6.5 Z" fill="#34d399" />
+                        </marker>
+                    </defs>
+
+                    <!-- Garis Sumbu Utama -->
+                    <line x1="${padLeft - 20}" y1="${yAxis}" x2="${svgWidth - padRight + 20}" y2="${yAxis}" stroke="#94a3b8" stroke-width="3" />
+                    <path d="M ${padLeft - 25} ${yAxis} L ${padLeft - 17} ${yAxis - 5} L ${padLeft - 17} ${yAxis + 5} Z" fill="#94a3b8" />
+                    <path d="M ${svgWidth - padRight + 25} ${yAxis} L ${svgWidth - padRight + 17} ${yAxis - 5} L ${svgWidth - padRight + 17} ${yAxis + 5} Z" fill="#94a3b8" />
+
+                    <!-- Angka dan Tanda Tick -->
+                    ${ticksSVG}
+
+                    <!-- Garis Bantu Putus-putus -->
+                    <line x1="${x0}" y1="${yAxis - 6}" x2="${x0}" y2="${yArrow1}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <line x1="${x1}" y1="${yAxis - 6}" x2="${x1}" y2="${yArrow2}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <line x1="${x2}" y1="${yAxis - 6}" x2="${x2}" y2="${yArrow3}" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <line x1="${x3}" y1="${yAxis - 6}" x2="${x3}" y2="${yArrow3}" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3" />
+
+                    <!-- Panah Langkah 1 (Biru) -->
+                    <line x1="${x0}" y1="${yArrow1}" x2="${x1}" y2="${yArrow1}" stroke="#38bdf8" stroke-width="4" marker-end="url(#marker-blue)" />
+
+                    <!-- Panah Langkah 2 (Merah Muda) -->
+                    <line x1="${x1}" y1="${yArrow2}" x2="${x2}" y2="${yArrow2}" stroke="#f43f5e" stroke-width="4" marker-end="url(#marker-pink)" />
+
+                    <!-- Panah Langkah 3 (Hijau) -->
+                    <line x1="${x2}" y1="${yArrow3}" x2="${x3}" y2="${yArrow3}" stroke="#34d399" stroke-width="4" marker-end="url(#marker-emerald)" />
+                </svg>
+            `;
+        }
+
+        // Memperbarui statistik header & progress bar
+        function updateHeaderStats() {
+            let correct = 0;
+            let wrong = 0;
+            let answeredCount = 0;
+
+            state.userAnswers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    answeredCount++;
+                    if (ans === questions[idx].correct) {
+                        correct++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+
+            document.getElementById('header-correct').textContent = correct;
+            document.getElementById('header-wrong').textContent = wrong;
+            document.getElementById('header-remaining').textContent = 30 - answeredCount;
+
+            const percent = Math.round((answeredCount / 30) * 100);
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+        }
+
+        // Merender grid tombol navigasi 30 soal
+        function renderQuestionGrid() {
+            const gridContainer = document.getElementById('question-grid');
+            gridContainer.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                if (state.activeFilter !== 'all' && q.category !== state.activeFilter) {
+                    return;
+                }
+
+                const ans = state.userAnswers[idx];
+                const isActive = (idx === state.currentIndex);
+
+                let btnClass = 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300';
+                let iconClass = '';
+
+                if (ans !== null) {
+                    if (ans === q.correct) {
+                        btnClass = 'bg-emerald-500 text-white border-emerald-600 font-extrabold shadow-sm';
+                        iconClass = '<i class="fa-solid fa-check text-[10px] ml-1"></i>';
+                    } else {
+                        btnClass = 'bg-rose-500 text-white border-rose-600 font-extrabold shadow-sm';
+                        iconClass = '<i class="fa-solid fa-xmark text-[10px] ml-1"></i>';
+                    }
+                }
+
+                if (isActive) {
+                    btnClass += ' ring-2 ring-indigo-500 ring-offset-2 border-indigo-500 font-extrabold';
+                }
+
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = `h-10 rounded-xl border flex items-center justify-center text-xs font-bold transition shadow-2xs ${btnClass}`;
+                button.innerHTML = `<span>${q.id}</span>${iconClass}`;
+                button.onclick = () => jumpToQuestion(idx);
+
+                gridContainer.appendChild(button);
+            });
+        }
+
+        // Memfilter navigasi soal berdasarkan kategori
+        function filterNav(filterType) {
+            state.activeFilter = filterType;
+
+            ['all', 'garis', 'langsung', 'cerita'].forEach(f => {
+                const btn = document.getElementById(`btn-filter-${f}`);
+                if (f === filterType) {
+                    btn.className = 'px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold shadow-sm transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold transition';
+                }
+            });
+
+            const labels = {
+                all: '30 Soal',
+                garis: '10 Garis Bilangan',
+                langsung: '10 Hitung Langsung',
+                cerita: '10 Soal Cerita'
+            };
+            document.getElementById('filter-status-text').textContent = labels[filterType];
+
+            renderQuestionGrid();
+        }
+
+        // Merender kartu soal aktif beserta pilihan dan pembahasan
+        function renderQuestionCard() {
+            const q = questions[state.currentIndex];
+            const userAnswer = state.userAnswers[state.currentIndex];
+
+            document.getElementById('question-number-badge').textContent = `Soal No. ${q.id}`;
+            const catBadge = document.getElementById('question-category-badge');
+            catBadge.textContent = q.categoryLabel;
+
+            if (q.category === 'garis') {
+                catBadge.className = 'px-3 py-1 rounded-xl bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold';
+            } else if (q.category === 'langsung') {
+                catBadge.className = 'px-3 py-1 rounded-xl bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold';
+            } else {
+                catBadge.className = 'px-3 py-1 rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold';
+            }
+
+            const statusPill = document.getElementById('question-status-pill');
+            if (userAnswer === null) {
+                statusPill.textContent = 'Belum Dijawab';
+                statusPill.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200';
+            } else if (userAnswer === q.correct) {
+                statusPill.textContent = 'Jawaban Benar';
+                statusPill.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200';
+            } else {
+                statusPill.textContent = 'Jawaban Salah';
+                statusPill.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200';
+            }
+
+            document.getElementById('question-text').innerHTML = q.questionText;
+
+            const numLineWrapper = document.getElementById('number-line-wrapper');
+            if (q.category === 'garis' && q.lineData) {
+                numLineWrapper.classList.remove('hidden');
+                document.getElementById('number-line-svg').innerHTML = generateNumberLineSVG(q.lineData);
+            } else {
+                numLineWrapper.classList.add('hidden');
+            }
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const optionLabels = ['A', 'B', 'C', 'D'];
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(optIdx);
+
+                let btnStyles = 'bg-white border-2 border-slate-200 hover:border-indigo-300 text-slate-700';
+                let badgeStyles = 'bg-slate-100 text-slate-600 border border-slate-200';
+
+                if (userAnswer !== null) {
+                    if (optIdx === q.correct) {
+                        btnStyles = 'bg-emerald-50 border-2 border-emerald-500 text-emerald-900 font-bold';
+                        badgeStyles = 'bg-emerald-500 text-white font-black';
+                    } else if (optIdx === userAnswer) {
+                        btnStyles = 'bg-rose-50 border-2 border-rose-500 text-rose-900 font-bold';
+                        badgeStyles = 'bg-rose-500 text-white font-black';
+                    } else {
+                        btnStyles = 'bg-white border border-slate-200 text-slate-400 opacity-60';
+                    }
+                }
+
+                btn.className = `option-btn w-full text-left p-3.5 md:p-4 rounded-2xl font-semibold text-xs md:text-sm flex items-center space-x-3 shadow-2xs ${btnStyles}`;
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-extrabold text-xs transition ${badgeStyles}">
+                        ${optionLabels[optIdx]}
+                    </span>
+                    <span class="flex-1">${optText}</span>
+                `;
+
+                optionsContainer.appendChild(btn);
+            });
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            if (userAnswer !== null) {
+                feedbackBox.classList.remove('hidden');
+                feedbackExplanation.innerHTML = q.explanation;
+
+                if (userAnswer === q.correct) {
+                    feedbackBox.className = 'rounded-2xl p-4 border-2 border-emerald-200 bg-emerald-50/90 text-emerald-950 shadow-xs mb-4';
+                    feedbackIcon.className = 'text-2xl mt-0.5 shrink-0 text-emerald-600';
+                    feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                    feedbackTitle.textContent = 'Jawaban Kamu Benar!';
+                    feedbackTitle.className = 'font-extrabold text-sm mb-1 text-emerald-800';
+                } else {
+                    feedbackBox.className = 'rounded-2xl p-4 border-2 border-rose-200 bg-rose-50/90 text-rose-950 shadow-xs mb-4';
+                    feedbackIcon.className = 'text-2xl mt-0.5 shrink-0 text-rose-500';
+                    feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+                    feedbackTitle.textContent = `Jawaban Kurang Tepat! (Jawaban Benar: ${optionLabels[q.correct]})`;
+                    feedbackTitle.className = 'font-extrabold text-sm mb-1 text-rose-800';
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev').disabled = (state.currentIndex === 0);
+
+            const btnNext = document.getElementById('btn-next');
+            if (state.currentIndex === 29) {
+                btnNext.innerHTML = '<span>Lihat Hasil</span> <i class="fa-solid fa-trophy"></i>';
+            } else {
+                btnNext.innerHTML = '<span>Berikutnya</span> <i class="fa-solid fa-arrow-right"></i>';
+            }
+
+            updateHeaderStats();
+            renderQuestionGrid();
+        }
+
+        function selectOption(optIndex) {
+            state.userAnswers[state.currentIndex] = optIndex;
+            saveState();
+            renderQuestionCard();
+        }
+
+        function jumpToQuestion(index) {
+            if (index >= 0 && index < 30) {
+                state.currentIndex = index;
+                renderQuestionCard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestionCard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < 29) {
+                state.currentIndex++;
+                renderQuestionCard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                openSummaryModal();
+            }
+        }
+
+        // Navigasi tombol panah kiri/kanan pada keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            }
+        });
+
+        // Modal Ringkasan Hasil
+        function openSummaryModal() {
+            let correct = 0;
+            let wrong = 0;
+            let empty = 0;
+
+            let catGarisCorrect = 0;
+            let catLangsungCorrect = 0;
+            let catCeritaCorrect = 0;
+
+            state.userAnswers.forEach((ans, idx) => {
+                const q = questions[idx];
+                if (ans === null) {
+                    empty++;
+                } else if (ans === q.correct) {
+                    correct++;
+                    if (q.category === 'garis') catGarisCorrect++;
+                    else if (q.category === 'langsung') catLangsungCorrect++;
+                    else if (q.category === 'cerita') catCeritaCorrect++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const score = Math.round((correct / 30) * 100);
+
+            document.getElementById('summary-score').textContent = score;
+            document.getElementById('summary-correct').textContent = correct;
+            document.getElementById('summary-wrong').textContent = wrong;
+            document.getElementById('summary-empty').textContent = empty;
+
+            document.getElementById('cat-garis-score').textContent = `${catGarisCorrect}/10 Benar`;
+            document.getElementById('cat-langsung-score').textContent = `${catLangsungCorrect}/10 Benar`;
+            document.getElementById('cat-cerita-score').textContent = `${catCeritaCorrect}/10 Benar`;
+
+            document.getElementById('summary-modal').classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        // Modal Reset Progres
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            state.userAnswers = new Array(30).fill(null);
+            state.currentIndex = 0;
+            saveState();
+            closeResetModal();
+            closeSummaryModal();
+            renderQuestionCard();
+            showToast('Semua jawaban telah di-reset!');
+        }
+
+        window.onload = function() {
+            loadSavedState();
+            renderQuestionCard();
+        };
+    </script>
+</body>
+</html>
